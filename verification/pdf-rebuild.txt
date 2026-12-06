@@ -1,7 +1,7 @@
 pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
 Build inputs: paper.tex, figures/standalone.tex, figures/hasse.tex and the verified finite data.
 The figure generator recomputed all 58 covers and checked the exact vector source.
-paper.pdf: identical at clean rebuild; SHA-256 8587f01014f15e5130c1c27fedcf75695287e65ef15ebee5900cb264db48ffbb
+paper.pdf: identical at clean rebuild; SHA-256 da05a2323d2e20a447929507fe92eb9023aff442a3a67d174c7e9c84ef83048e
 figures/hasse.pdf: identical at clean rebuild; SHA-256 cb785ed863988c5cd2487aa39d7f982233f2ccd69488de60b528453b67168126
 All required paper hyperlinks and the exact title and author metadata passed.
 The standalone figure displays labels 0 through 28 exactly once.

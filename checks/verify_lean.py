@@ -8,6 +8,22 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+REPORT = re.compile(r"^'([^'\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", re.MULTILINE)
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def axiom_reports(output):
+    reports = []
+    for match in REPORT.finditer(output):
+        name, listed = match.groups()
+        if listed is None:
+            reports.append(f"'{name}' does not depend on any axioms")
+            continue
+        axioms = [word.strip() for word in listed.split(',') if word.strip()]
+        if set(axioms) - STANDARD_AXIOMS:
+            raise SystemExit(f"Unexpected dependency in {name}: {axioms}")
+        reports.append(f"'{name}' depends on axioms: [{', '.join(axioms)}]")
+    return reports
 
 
 def main():
@@ -48,8 +64,7 @@ def main():
                 result.check_returncode()
                 if "declaration uses 'sorry'" in result.stdout + result.stderr:
                     raise SystemExit("Incomplete Lean proof.")
-                reports = [line for line in result.stdout.splitlines()
-                           if "depends on axioms:" in line or "does not depend on any axioms" in line]
+                reports = axiom_reports(result.stdout)
                 source = sources[module].read_text(encoding="utf-8")
                 if len(reports) != len(re.findall(r"^#print axioms\s+", source, re.MULTILINE)):
                     raise SystemExit("Missing axiom report in " + module)

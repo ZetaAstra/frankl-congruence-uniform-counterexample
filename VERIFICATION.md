@@ -41,3 +41,20 @@ In `lean/DayDoubling29.lean`, `intervalEndpoints` and `identifiedIntervals` chec
 Verify the diagram against the full cover list with `python3 -IB checks/make_hasse.py checks/lattice29.json figures/hasse.tex --check`. Removing the last flag regenerates the drawing. Rebuild the paper with pdfLaTeX and the standard LaTeX packages listed in its preamble. Run `pdflatex -no-shell-escape -halt-on-error paper.tex` twice from the root to resolve references.
 
 For the standalone vector figure, change to `figures/` and run `pdflatex -no-shell-escape -halt-on-error -jobname=hasse standalone.tex`. Both PDFs use the identical generated figure source.
+
+## Direct Lean proof of congruence uniformity
+
+`Uniform.Con` ranges over every equivalence relation on the 29 points that is compatible with both lattice operations. `operationTables` identifies the operations used here with the least upper and greatest lower bounds of the displayed order. The proof classifies arbitrary such relations by the seven edges below the join-irreducibles. For each of the 128 possible collapse patterns the proof either constructs the congruence or exhibits a violation of operation compatibility.
+
+| Declaration | Mathematical statement |
+|---|---|
+| `Uniform.conRepresentation` | Any congruence is equality of the retained bits for its pattern. |
+| `Uniform.allCongruences`, `Uniform.modelInjective` | The 29 displayed relations are all the congruences, with no repetitions. |
+| `Uniform.orderRepresentation` | The finite comparison on their indices agrees with inclusion of relations. |
+| `Uniform.principalUnique` | A least congruence identifying a specified pair is unique. |
+| `Uniform.congruenceUniform` | Mapping an irreducible cover edge to its principal congruence gives a bijection to the join-irreducible congruences, both for the join and for the meet edges. |
+| `segoviaCounterexample` | On this same `Fin 29`, both bijections hold. The half witnesses are exactly 17 and 22, their common upper bounds are exactly 27 and 28, and their join 27 is strictly covered by the top 28. |
+
+All names above are relative to `Zeta.Segovia29`. `ConJI` uses the greatest strict predecessor characterization of a nonzero join-irreducible in a finite lattice. `Princ` minimizes over all congruences containing the given pair, with respect to inclusion. These definitions implement the finite criterion in Mühle §2.1. The direct proof has no dependency on the general Day theorem. [Formal statement of the counterexample](lean/SegoviaCounterexample.lean) · [Mühle, §2.1](https://arxiv.org/pdf/1708.02104)
+
+The [direct proof walkthrough](verification/congruence-proof.md) explains the descent used to recover an arbitrary congruence from its seven bits and the counterexamples excluding the other 99 masks. The [PDF rebuild log](verification/pdf-rebuild.txt) records the exact hashes of both reproducible vector PDFs.
