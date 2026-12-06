@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[letterpaper,margin=1in,top=.86in,bottom=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{unicode=true,pdftitle={A 29-Element Congruence-Uniform Counterexample to a Strengthening of Frankl\textquoteright s Conjecture},pdfauthor={Project Zeta},pdfsubject={Finite lattices and union-closed families}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem*{theorem}{Theorem}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\mask}{\mathcal P(\{1,2\})}
+\newcommand{\none}{\mathord{*}}
+\newcommand{\fn}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.12em}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A 29-Element Congruence-Uniform\\[3pt]
+Counterexample to a Strengthening\\[3pt]
+of Frankl's Conjecture\par}
+\vspace{9pt}
+{\large Project Zeta}\par\smallskip
+{\small 6 December 2026}
+\end{center}
+
+\begin{abstract}
+Segovia asked for a finite congruence-uniform lattice in which the
+join-irreducible elements with principal filters of size at most half
+the lattice fail to generate the top by joins. We construct such a
+lattice by four interval doublings of the eight-element Boolean lattice.
+Its seven join-irreducibles have filter sizes
+$7,7,15,15,15,15,25$. The two half witnesses join to a coatom.
+\end{abstract}
+
+\section{The question}
+For a finite lattice $L$ of size at least two, let $J(L)$ denote its nonzero
+join-irreducibles. Write $\up j=\{x\in L:j\le x\}$ and put
+\[
+  W(L)=\{j\in J(L):2|\up j|\le |L|\}.
+\]
+Frankl's union-closed sets conjecture, in its lattice formulation, asserts
+that $W(L)$ is nonempty \cite[\S3.1]{bruhn}. Segovia asked whether
+$\bigvee W(L)=1_L$, and specifically sought a congruence-uniform
+counterexample \cite{segovia}. In an April 2025 answer he observed that
+Figure~2 of Bruhn and Schaudt \cite{bruhn} supplies an unrestricted
+counterexample. That lattice fails semidistributivity. The additional
+restriction in the question matters because every finite congruence-uniform
+lattice is semidistributive \cite[Prop.~2.5]{muehle}.
+
+\begin{theorem}
+There exists a congruence-uniform lattice $L$ of size $29$ with
+$|W(L)|=2$ for which $\bigvee W(L)$ is a coatom.
+\end{theorem}
+The two witnesses give the ordinary half conclusion in this example.
+The general Frankl conjecture remains open.
+
+\section{The four doublings}
+For an interval $[u,v]$ in a finite lattice $P$, its Day doubling
+is the subposet of $P\times\{0<1\}$ induced on
+\[
+  (\mathord{\downarrow}v\times\{0\})\ \cup\
+  \bigl(((P\setminus\mathord{\downarrow}v)\cup[u,v])\times\{1\}\bigr).
+\]
+For comparable base points the two new bits restrict their order only
+when both base points are in $[u,v]$. A point outside the interval has
+bit zero if it lies below an interval point, and bit one if it lies
+above one. Under projection, the inverse image of any interval is again
+an interval, between the least lift of its lower end and the greatest
+lift of its upper end.
+
+Take the Boolean lattice $B=\mathcal P(\{a,b,c\})$ with inclusion.
+Identify singletons and other subsets with their strings of letters.
+Let $I=[a,ab]$ and $K=[a,ac]$. In the order $I,I,K,K$, double the full
+inverse image of the indicated interval under the current projection
+to~$B$. The Boolean lattice itself is obtained from a singleton by three
+doublings of the whole lattice. Day's characterization thus gives
+congruence uniformity of the result $L$ \cite[Thm.~5.1]{day};
+see also \cite[Thm.~2.4]{muehle}.
+
+\newpage
+For a coordinate description write a point of $L$ as $(s,U,V)$ with
+$s\in B$. When $s\in I$, the two bits introduced at $I$ give
+$U\in\mask$. Elsewhere put $U=\none$. Use $V\in\mask$ on $K$ and
+$V=\none$ elsewhere. The doubling rule gives $(s,U,V)\le(t,U',V')$
+precisely when $s\subseteq t$ and each pair of active coordinates is
+ordered by inclusion. In testing a pair, skip a coordinate if either
+entry is $\none$. This gives the fibre sizes in Table~\ref{tab:fibres}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Base $s$ & $\varnothing$ & $a$ & $b$ & $ab$ & $c$ & $ac$ & $bc$ & $abc$\\
+\midrule
+Number of lifts & 1&16&1&4&1&4&1&1\\
+Vertex labels & 0&1--16&17&18--21&22&23--26&27&28\\
+\bottomrule\end{tabular}
+\caption{The eight fibres and their vertex labels in Figure~\ref{fig:hasse}.}
+\label{tab:fibres}
+\end{table}
+
+\section{The seven filters}
+\begin{proof}[Proof of the theorem]
+The least lift $a_0=(a,\varnothing,\varnothing)$ and the unique lifts
+of $b,c$ are atoms. Above $a_0$ inside its fibre is a Boolean
+four-cube, one bit for each of the four doublings. Each of its four
+one-bit points covers only $a_0$. Every point with at least two bits
+is the join of two smaller points obtained by removing different bits.
+
+Every lift $(ab,U,\none)$ is the join of $b$ with
+$(a,U,\{1,2\})$. Indeed a common upper bound projects to $ab$ or $abc$, and
+one over $ab$ must retain all bits in~$U$. Interchanging $b$ and $c$
+gives the same argument for the lifts of $ac$. The lift of $bc$ is
+$b\vee c$, and the lift of $abc$ is the join of $b$ with any lift of $ac$.
+This accounts for every element outside the cube over $a$ and completes the list of join-irreducibles.
+
+The filter of $a_0$ consists of the lifts over $a,ab,ac,abc$, hence
+has size $16+4+4+1=25$. The lifts above $b$ lie over $b,ab,bc,abc$,
+so $|\up b|=1+4+1+1=7$, and likewise $|\up c|=7$.
+For a one-bit point associated with $I$, exactly half of the $16+4$
+lifts over $a,ab$ retain its bit. All $4+1$ lifts over $ac,abc$
+are above it as well, giving a filter of size $15$. Symmetry gives
+the same count for each $K$ bit. Thus $W(L)=\{b,c\}$. Their join is
+the unique lift of $bc$, whose only strict upper bound is the top.
+\end{proof}
+
+\section{Independent checks}
+The release contains the coordinate table and two Python verifiers. The
+first constructs all joins of principal congruences generated by cover
+pairs. Each congruence class is a convex sublattice,
+so equivalent elements can be connected inside it by cover paths through
+their meet. The second branches over equalities of pairs and propagates
+each equality under joins and meets. Both find 29 congruences. Both
+principal-congruence maps, from the join- and meet-irreducibles
+respectively, are bijections onto the seven join-irreducibles of the
+congruence lattice \cite[\S2.1]{muehle}.
+
+The Lean~4 kernel checks the displayed order, lattice operations, all seven
+filters, and the join of the two witnesses. A second module checks the
+seven interval doublings from the singleton, including each induced product
+order and the final order isomorphism. The successive lattice sizes are
+$1,2,4,8,10,14,19,29$. The structural implication from these doublings to
+congruence uniformity uses Day's published theorem. The
+\href{https://github.com/ZetaAstra/frankl-congruence-uniform-counterexample/releases/tag/v1.0.0}{versioned release}
+maps the machine checks to the mathematical statements.
+
+\newpage
+\begin{figure}[t]
+\centering
+\resizebox{.94\linewidth}{!}{\input{figures/hasse.tex}}
+\caption{The complete Hasse diagram, ordered upwards. Each line is one
+of the 58 covers. A crossing carries no vertex. Filled dark disks are
+the witnesses $b$ (17) and $c$ (22). The double circle is their join
+(27). Pale disks are the other five join-irreducibles. Within each fibre
+in Table~\ref{tab:fibres}, labels increase lexicographically in $(U,V)$,
+with each active coordinate ordered as $\varnothing,\{1\},\{2\},\{1,2\}$.}
+\label{fig:hasse}
+\end{figure}
+\paragraph{Contributions.}
+OpenAI Codex carried out most of the mathematical discovery, proof,
+implementation and drafting. The human project initiator organized the
+research and authorized publication. The initiator has not manually
+reviewed every proof. This work has not undergone formal human peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{bruhn} H. Bruhn and O. Schaudt, The journey of the union-closed
+sets conjecture, \emph{Graphs Combin.} \textbf{31} (2015), 2043--2074.
+\href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}.
+\bibitem{day} A. Day, Characterizations of finite lattices that are
+bounded-homomorphic images or sublattices of free lattices,
+\emph{Canad. J. Math.} \textbf{31} (1979), 69--78.
+\href{https://doi.org/10.4153/CJM-1979-008-x}{doi:10.4153/CJM-1979-008-x}.
+\bibitem{muehle} H. M\"uhle, The core label order of a congruence-uniform
+lattice, \emph{Algebra Universalis} \textbf{80} (2019), article 10.
+\href{https://doi.org/10.1007/s00012-019-0585-5}{doi:10.1007/s00012-019-0585-5}.
+\bibitem{segovia} A. Segovia, Counter-example to a strengthening of Frankl's
+conjecture on lattices, \href{https://mathoverflow.net/questions/488778/counter-example-to-a-strengthening-of-frankls-conjecture-on-lattices}{MathOverflow question 488778} (3 March 2025), with author's answer (14 April 2025).
+\end{thebibliography}
+\end{document}

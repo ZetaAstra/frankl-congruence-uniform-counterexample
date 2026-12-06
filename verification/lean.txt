@@ -1,0 +1,17 @@
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+'Zeta.Segovia29.completeEnumeration' depends on axioms: [propext]
+'Zeta.Segovia29.displayedOrderAgrees' depends on axioms: [propext]
+'Zeta.Segovia29.partialOrderCheck' depends on axioms: [propext]
+'Zeta.Segovia29.latticeCheck' depends on axioms: [propext]
+'Zeta.Segovia29.binaryIrreduciblesAgree' depends on axioms: [propext]
+'Zeta.Segovia29.allFilters' depends on axioms: [propext]
+'Zeta.Segovia29.allWitnesses' depends on axioms: [propext]
+'Zeta.Segovia29.witnessJoinIsCoatom' depends on axioms: [propext]
+'Zeta.Segovia29.DayCertificate.intervalEndpoints' depends on axioms: [propext]
+'Zeta.Segovia29.DayCertificate.identifiedIntervals' depends on axioms: [propext]
+'Zeta.Segovia29.DayCertificate.inducedProductOrders' depends on axioms: [propext]
+'Zeta.Segovia29.DayCertificate.stageCardinalities' depends on axioms: [propext]
+'Zeta.Segovia29.DayCertificate.sameCarrier' depends on axioms: [propext, Quot.sound]
+'Zeta.Segovia29.DayCertificate.mapInjective' depends on axioms: [propext]
+'Zeta.Segovia29.DayCertificate.mapOrder' depends on axioms: [propext]
+Verified 2 Lean modules and 15 axiom reports.

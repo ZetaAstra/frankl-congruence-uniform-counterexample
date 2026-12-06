@@ -1,0 +1,31 @@
+name: Verify the 29-element lattice
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the release manifest
+        run: sha256sum --strict --check SHA256SUMS.txt
+      - name: Reconstruct the order and enumerate congruences
+        run: |
+          python3 -IB checks/verify29.py
+          python3 -IB checks/referee_congruences.py
+          python3 -IB checks/make_hasse.py checks/lattice29.json figures/hasse.tex --check
+      - name: Install the pinned Lean binary distribution
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fLsS --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.12.0/lean-4.12.0-linux.tar.zst
+          echo '2659fc3bfb3955c118e727346c4d894799c69cfbbc2238f6d625fd4f5ad2d929  lean.tar.zst' | sha256sum --strict --check -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.12.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the Lean sources and audit theorem dependencies
+        run: python3 -IB checks/verify_lean.py

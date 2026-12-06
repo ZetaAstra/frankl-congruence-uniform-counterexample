@@ -1,0 +1,6 @@
+Vertices, order covers, all congruences, join-irreducible congruences: 29 58 29 7
+Filters by node: [(1, 25), (2, 15), (3, 15), (5, 15), (9, 15), (17, 7), (22, 7)]
+Coordinate witnesses: [[2, -1, -1], [4, -1, -1]] join: [6, -1, -1] filter of join: [[6, -1, -1], [7, -1, -1]]
+Each of the two principal-congruence maps is bijective.
+Law sash example: 7 irreducibles, 5 witnesses; filter sizes [10, 10, 12, 12, 14, 15, 17] join of witnesses is the top ['bbbb']
+Law sash example: 7 irreducibles, 5 witnesses; filter sizes [10, 10, 12, 12, 14, 15, 17] join of witnesses is the top ['wwww']

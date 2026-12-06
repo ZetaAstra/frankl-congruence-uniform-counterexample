@@ -1,0 +1,17 @@
+% Compile this file from the figures/ directory to produce the standalone figure.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Hasse diagram of the 29-element lattice) /Author (Project Zeta)}
+\begin{document}
+\newbox\diagram
+\setbox\diagram=\hbox{\input{hasse.tex}}
+\pdfpagewidth=\wd\diagram
+\pdfpageheight=\dimexpr\ht\diagram+\dp\diagram\relax
+\hoffset=-1in
+\voffset=-1in
+\shipout\box\diagram
+\end{document}

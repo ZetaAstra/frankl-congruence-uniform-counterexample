@@ -1,0 +1,19 @@
+Covers generating the same irreducible congruence (join side / meet side):
+(0, 1) / (27, 28)
+(1, 2) / (25, 26)
+(1, 3) / (24, 26)
+(1, 5) / (20, 21)
+(1, 9) / (19, 21)
+(0, 17) / (26, 28)
+(0, 22) / (21, 28)
+Elements, covers, congruences, join-irreducible congruences: 29 58 29 7
+Principal filter sizes: [7, 7, 15, 15, 15, 15, 25] ; join of all half witnesses: (6, -1, -1)
+Four interval doublings, explicit coordinates and JSON Hasse order agree.
+Both semidistributive laws checked on all triples. The witness join is a coatom.
+Survey Figure 2: 25 points; upper filters {'1': 13, '2': 13, '3': 13, '4': 9, '5': 9, '6': 9} ; witness join 456
+Join semidistributivity fails at the triple ('4', '1', '2')
+Sarvate--Renaud with empty row adjoined 28 points in inclusion order; join semidistributivity fails at ('1236789', '1234589', '1234567')
+Van der Hout--Roos 19 points in inclusion order; join semidistributivity fails at ('457', '467', '567')
+Hughes 19 in inclusion order: join semidistributivity fails at masks (48, 40, 24)
+Hughes 21 in inclusion order: join semidistributivity fails at masks (48, 40, 24)
+Hughes 29 in inclusion order: join semidistributivity fails at masks (496, 488, 472)
